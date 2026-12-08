@@ -5,7 +5,7 @@ metadata:
   namespace: prod
 subjects:
 - kind: User
-  name: alice
+  name: owner-iliah
   apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role
@@ -14,14 +14,14 @@ roleRef:
 
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
+kind: RoleBinding
 metadata:
   name: bind-ops-engineers
 subjects:
-- kind: Group
-  name: ops-engineers-group
+- kind: User
+  name: ops-engineer-ilia
   apiGroup: rbac.authorization.k8s.io
 roleRef:
-  kind: ClusterRole
-  name: ops-engineers-cluster-role
+  kind: Role
+  name: ops-engineers-role
   apiGroup: rbac.authorization.k8s.io
