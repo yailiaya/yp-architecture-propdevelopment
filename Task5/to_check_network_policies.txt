@@ -1,0 +1,11 @@
+kubectl run t-$RANDOM --rm -i --restart=Never --image=alpine -n default --labels="app=front-end" -- sh
+wget -O- --timeout=5 --tries=1 http://back-end-api-app.default.svc.cluster.local ; echo "exit=$?"
+
+kubectl run t-$RANDOM --rm -i --restart=Never --image=alpine -n default -- sh
+wget -O- --timeout=5 --tries=1 http://back-end-api-app.default.svc.cluster.local ; echo "exit=$?"
+
+kubectl run t-$RANDOM --rm -i --restart=Never --image=alpine -n default --labels="app=admin-front-end" -- sh
+wget -O- --timeout=5 --tries=1 http://admin-back-end-api-app.default.svc.cluster.local ; echo "exit=$?"
+
+kubectl run t-$RANDOM --rm -i --restart=Never --image=alpine -n default --labels="app=admin-front-end" -- sh
+wget -O- --timeout=5 --tries=1 http://back-end-api-app.default.svc.cluster.local ; echo "exit=$?"
